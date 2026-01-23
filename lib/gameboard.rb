@@ -14,7 +14,7 @@ class Gameboard
         return [column_number, index]
       end
     end
-    puts 'column full' # debug
+    puts 'column full' # print for debugging
     false
   end
 
@@ -24,12 +24,9 @@ class Gameboard
     rendered_rows = transposed.map do |line|
       line.join(' ')
     end
-    puts rendered_rows.join("\n")
+    rendered_rows << [*1..7].join(' ')
+    rendered_rows.join("\n")
   end
 end
 
 gameboard = Gameboard.new
-gameboard.insert_token(2, 'X')
-gameboard.insert_token(2, 'O')
-gameboard.insert_token(6, 'X')
-gameboard.render_gameboard

@@ -1,3 +1,4 @@
+# Gameboard class for a Connect Four game
 class Gameboard
   attr_reader :gameboard
 
@@ -6,14 +7,19 @@ class Gameboard
   end
 
   def insert_token(column_number, token)
+    # check for the first available coumn index, place the token and return its coordinates
     @gameboard[column_number].each_with_index do |item, index|
-      return @gameboard[column_number][index] = token if item == '_'
+      if item == '_'
+        @gameboard[column_number][index] = token
+        return [column_number, index]
+      end
     end
     puts 'column full' # debug
     false
   end
 
   def render_gameboard
+    # Transpose and reverse the gameboard for correct display
     transposed = @gameboard.transpose.reverse
     rendered_rows = transposed.map do |line|
       line.join(' ')

@@ -18,8 +18,13 @@ class Gameboard
     false
   end
 
-  def valid?(column_number)
-    # better perhaps in the game class TBD
+  def valid_column?(input)
+    # check if the user input is valid
+    input.between?(0, 6)
+  end
+
+  def space_available?(column_number)
+    # check if there's at least one available space in the chose column
     return true if @gameboard[column_number].any? { |value| value == '_' }
 
     false
@@ -35,15 +40,3 @@ class Gameboard
     rendered_rows << [*1..7].join(' ')
   end
 end
-
-gameboard = Gameboard.new
-p gameboard.valid?(1)
-gameboard.insert_token(1, 'X')
-gameboard.insert_token(1, 'X')
-gameboard.insert_token(1, 'X')
-gameboard.insert_token(1, 'X')
-gameboard.insert_token(1, 'X')
-gameboard.insert_token(1, 'X')
-gameboard.insert_token(1, 'X')
-p gameboard.valid?(1)
-puts gameboard.render_gameboard

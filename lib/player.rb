@@ -1,3 +1,4 @@
+# Player class for a Connect Four game
 class Player
   def initialize(name, token)
     @name = name
@@ -9,5 +10,3 @@ class Player
     gets.chomp.to_i - 1
   end
 end
-
-player_one = Player.new('Player One', 'red')

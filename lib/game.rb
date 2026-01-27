@@ -29,7 +29,7 @@ class Game
       puts 'token entered'
       @gameboard.render_gameboard
       # check if there are four consecutive tokens of the same player in a row/column or diagonals
-      if @gameboard.check_row(row) || @gameboard.check_column(column) || @gameboard.check_diagonals(row, column)
+      if @gameboard.check_row(row) || @gameboard.check_column(column) # || @gameboard.check_diagonals(row, column)
         puts "#{current_player.name} WINS!"
         game_is_on = false
         # check if the gameboard is full

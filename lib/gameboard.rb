@@ -30,40 +30,6 @@ class Gameboard
   end
 
   def check_diagonals(row, column)
-    check_first_diagonal(row, column) || check_second_diagonal(row, column)
-  end
-
-  def check_first_diagonal(row, column)
-    # Check for a diagonal from top-left to bottom-right
-    diagonal = []
-    i = 0
-    while i < 7 && i < 6
-      break if row + i >= 6 || (column - i).negative?
-
-      diagonal << @gameboard[column - i][row + i]
-      i += 1
-    end
-
-    diagonal.each_cons(4) do |four_tokens|
-      return true if four_tokens.all? { |token| token == 'X' } || four_tokens.all? { |token| token == 'O' }
-    end
-    false
-  end
-
-  def check_second_diagonal(row, column)
-    # Check for a diagonal from bottom-left to top-right
-    diagonal = []
-    i = 0
-    while i < 7 && i < 6
-      break if (row - i).negative? || (column - i).negative?
-
-      diagonal << @gameboard[column - i][row - i]
-      i += 1
-    end
-    diagonal.each_cons(4) do |four_tokens|
-      return true if four_tokens.all? { |token| token == 'X' } || four_tokens.all? { |token| token == 'O' }
-    end
-    false
   end
 
   def check_row(row_number)
@@ -93,9 +59,8 @@ class Gameboard
   def render_gameboard
     # Transpose and reverse the gameboard for correct display
     transposed = @gameboard.transpose.reverse
-    rendered_rows = transposed.map { |line| line.join(' ') }
-    rendered_rows.join("\n")
-    rendered_rows << [*1..7].join(' ')
-    puts rendered_rows
+    puts transposed.map { |row| '| ' + row.join(' | ') + ' |' }.join("\n")
+    puts '-----------------------------'
+    puts '  1   2   3   4   5   6   7  '
   end
 end

@@ -29,7 +29,37 @@ class Gameboard
     false
   end
 
-  def check_diagonals(row, column)
+  def check_diagonals(column, row)
+    # Check for diagonals with positive slope
+    count = 0
+    (-3..3).each do |i|
+      c = column + i
+      r = row + i
+      if within_bounds?(c, r) && @gameboard[c][r] == @gameboard[column][row]
+        count += 1
+        return true if count >= 4
+      else
+        count = 0
+      end
+    end
+    # Check for diagonals with negative slope
+    count = 0
+    (-3..3).each do |i|
+      c = column + i
+      r = row - i
+      if within_bounds?(c, r) && @gameboard[c][r] == @gameboard[column][row]
+        count += 1
+        return true if count >= 4
+      else
+        count = 0
+      end
+    end
+
+    false
+  end
+
+  def within_bounds?(column, row)
+    column.between?(0, 6) && row.between?(0, 5)
   end
 
   def check_row(row_number)

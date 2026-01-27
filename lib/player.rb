@@ -1,5 +1,7 @@
 # Player class for a Connect Four game
 class Player
+  attr_reader :token, :name
+
   def initialize(name, token)
     @name = name
     @token = token
@@ -10,3 +12,5 @@ class Player
     gets.chomp.to_i - 1
   end
 end
+
+player = Player.new('one', 'X')

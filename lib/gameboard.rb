@@ -48,7 +48,7 @@ class Gameboard
     (-3..3).each do |i|
       next_col = column + i
       next_row = row - i
-      if within_bounds?(next_col, next_row) && @gameboard[next_col[next_row] == @gameboard[column][row]]
+      if within_bounds?(next_col, next_row) && @gameboard[next_col][next_row] == @gameboard[column][row]
         count += 1
         return true if count >= 4
       else

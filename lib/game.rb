@@ -6,30 +6,34 @@ class Game
   attr_reader :gameboard, :player
 
   def initialize
+    # initialize the game with 2 players and a gameboard
     @player_one = Player.new('PLAYER ONE', 'X')
     @player_two = Player.new('PLAYER TWO', 'O')
-    @players = [@player_one, @player_two]
     @gameboard = Gameboard.new
   end
 
   def game_loop
+    players = [@player_one, @player_two]
     game_is_on = true
     player_position = 0
     turn_number = 1
     while game_is_on
       # define the first player
-      current_player = @players[player_position % 2]
+      current_player = players[player_position % 2]
       puts "\nTURN #{turn_number} - #{current_player.name}"
       # curent player chooses the column
       column = current_player.choose_column
-      # gameboard checks if the column exists and there is an avauilable space
+      # gameboard checks if the column exists and there is an available space. Else prompts the plaayer again
       column = current_player.choose_column until @gameboard.valid_column?(column) && @gameboard.space_available?(column)
-      # gameboard insert token. Assign the position coordinates
+      # gameboard insert token. Assign the position coordinates to be used in the check methods
       column, row = @gameboard.insert_token(column, current_player.token)
       puts 'token entered'
+      # draw the gameboard for visual feedback
       @gameboard.render_gameboard
       # check if there are four consecutive tokens of the same player in a row/column or diagonals
-      if @gameboard.check_row(row) || @gameboard.check_column(column) || @gameboard.check_diagonals(column, row)
+      if @gameboard.check_row(row, current_player.token) ||
+         @gameboard.check_column(column, current_player.token) ||
+         @gameboard.check_diagonals(column, row)
         puts "#{current_player.name} WINS!"
         game_is_on = false
         # check if the gameboard is full

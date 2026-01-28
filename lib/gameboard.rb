@@ -30,7 +30,7 @@ class Gameboard
   end
 
   def check_diagonals(column, row)
-    # Check for diagonals positive
+    # Check for diagonals positive /
     count = 0
     (-3..3).each do |i|
       next_col = column + i
@@ -43,7 +43,7 @@ class Gameboard
       end
     end
 
-    # Check for diagonals negative
+    # Check for diagonals negative \
     count = 0
     (-3..3).each do |i|
       next_col = column + i
@@ -63,22 +63,22 @@ class Gameboard
     column.between?(0, @gameboard.size - 1) && row.between?(0, @gameboard[0].size - 1)
   end
 
-  def check_row(row_number)
+  def check_row(row_number, player_token)
     # row_number is coming from the insert_token method as the second element of the returned array.
     row = @gameboard.map { |column| column[row_number] }
     # First I need to map the row to check only the one when the token has been placed
     row.each_cons(4) do |four_tokens|
       # Then I need to check if in the row there are 4 consecutives tokens that are either X or 0
-      return true if four_tokens.all? { |token| token == 'X' } || four_tokens.all? { |token| token == 'O' }
+      return true if four_tokens.all?(player_token)
     end
     false
   end
 
-  def check_column(column_number)
+  def check_column(column_number, player_token)
     # column_number is coming from the insert_token method as the first element of the returned array
     column = @gameboard[column_number]
     column.each_cons(4) do |four_tokens|
-      return true if four_tokens.all? { |token| token == 'X' } || four_tokens.all? { |token| token == 'O' }
+      return true if four_tokens.all?(player_token)
     end
     false
   end

@@ -12,5 +12,3 @@ class Player
     gets.chomp.to_i - 1
   end
 end
-
-player = Player.new('one', 'X')

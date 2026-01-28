@@ -12,6 +12,25 @@ class Game
     @gameboard = Gameboard.new
   end
 
+  def play
+    game_loop
+    while play_again? == 'y'
+      @gameboard = Gameboard.new
+      game_loop
+    end
+    puts 'Thanks for playing!'
+  end
+
+  def play_again?
+    puts "\nWould you like to play again? (y/n): "
+    answer = gets.chomp.downcase
+    until %w[y n].include?(answer)
+      puts "\nPlease enter 'y' or 'n'"
+      answer = gets.chomp.downcase
+    end
+    answer
+  end
+
   def game_loop
     players = [@player_one, @player_two]
     game_is_on = true
